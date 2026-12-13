@@ -19,3 +19,11 @@ describe('SearchQuacksDto mine', () => {
     ).resolves.not.toHaveLength(0);
   });
 });
+
+describe('SearchQuacksDto mine (case)', () => {
+  it('rejects uppercase TRUE', async () => {
+    await expect(
+      validate(plainToInstance(SearchQuacksDto, { mine: 'TRUE' })),
+    ).resolves.not.toHaveLength(0);
+  });
+});
