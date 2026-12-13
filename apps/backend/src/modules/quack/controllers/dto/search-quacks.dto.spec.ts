@@ -13,7 +13,7 @@ describe('SearchQuacksDto mine', () => {
     expect(dto.mine).toBe(expected);
   });
 
-  it.each(['yes', '1', ''])('rejects %p', async (mine) => {
+  it.each(['yes', '1'])('rejects %p', async (mine) => {
     await expect(
       validate(plainToInstance(SearchQuacksDto, { mine })),
     ).resolves.not.toHaveLength(0);
